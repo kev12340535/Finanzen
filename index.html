@@ -8,324 +8,198 @@
 <title>Haushaltsbuch H</title>
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%231c9b62'/%3E%3Ctext x='90' y='126' font-size='112' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'%3EH%3C/text%3E%3C/svg%3E">
 <style>
-:root {
-  --bg:#101812;
-  --panel:#1a261e;
-  --panel2:#223128;
-  --green:#35c47d;
-  --text:#f2f7f3;
-  --muted:#91a398;
-  --red:#ff7272;
-  --border:#304238;
-}
+:root{--bg:#101812;--panel:#1a261e;--panel2:#223128;--green:#35c47d;--text:#f2f7f3;--muted:#91a398;--red:#ff7272;--border:#304238}
 *{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  padding-bottom:90px;
-}
-header{
-  padding:22px 18px 15px;
-  display:flex;align-items:center;gap:13px;
-}
-.logo{
-  width:48px;height:48px;border-radius:15px;
-  background:var(--green);display:grid;place-items:center;
-  color:#fff;font-size:31px;font-weight:900;
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:90px}
+header{padding:22px 18px 15px;display:flex;align-items:center;gap:13px}
+.logo{width:48px;height:48px;border-radius:15px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:31px;font-weight:900}
 header h1{font-size:22px;margin:0}
 header small{color:var(--muted)}
 main{padding:0 15px}
-.balance{
-  background:linear-gradient(135deg,#1d8052,#164b35);
-  border-radius:22px;padding:22px;margin-bottom:16px;
-}
+.balance{background:linear-gradient(135deg,#1d8052,#164b35);border-radius:22px;padding:22px;margin-bottom:16px}
 .balance small{opacity:.85}
 .balance h2{font-size:32px;margin:8px 0}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:17px}
-.stat{
-  background:var(--panel);padding:15px;border-radius:17px;
-  border:1px solid var(--border);
-}
+.stat{background:var(--panel);padding:15px;border-radius:17px;border:1px solid var(--border)}
 .stat small{color:var(--muted);font-size:12px}
 .stat strong{display:block;font-size:19px;margin-top:7px}
-.section-title{
-  display:flex;justify-content:space-between;align-items:center;
-  margin:22px 2px 12px;
-}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 12px}
 .section-title h3{margin:0;font-size:18px}
-button{
-  border:0;border-radius:13px;padding:12px 15px;
-  font-weight:700;font-size:14px;cursor:pointer;
-}
+button{border:0;border-radius:13px;padding:12px 15px;font-weight:700;font-size:14px;cursor:pointer}
 .primary{background:var(--green);color:#082516}
 .secondary{background:var(--panel2);color:var(--text)}
 .danger{background:#572c30;color:#ffaaaa}
 .tabs{display:flex;gap:8px;margin-bottom:15px}
 .tabs button{flex:1;background:var(--panel);color:var(--muted)}
 .tabs button.active{background:var(--green);color:#082516}
-.entry{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:16px;padding:14px;margin-bottom:9px;
-  display:flex;align-items:center;gap:12px;
-}
-.entry-icon{
-  width:42px;height:42px;border-radius:13px;
-  display:grid;place-items:center;background:var(--panel2);font-size:20px;
-}
+.entry{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:9px;display:flex;align-items:center;gap:12px}
+.entry-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--panel2);font-size:20px}
 .entry-info{flex:1;min-width:0}
 .entry-info strong{display:block;overflow:hidden;text-overflow:ellipsis}
-.entry-info small{color:var(--muted);font-size:12px}
+.entry-info small{color:var(--muted);font-size:12px;display:block;margin-top:3px}
 .amount{font-weight:800;white-space:nowrap}
 .amount.income{color:var(--green)}
 .amount.expense{color:var(--red)}
 .empty{text-align:center;color:var(--muted);padding:30px 10px}
-nav{
-  position:fixed;bottom:0;left:0;right:0;
-  background:#17221a;border-top:1px solid var(--border);
-  display:flex;justify-content:space-around;padding:10px 5px 22px;
-  z-index:5;
-}
+nav{position:fixed;bottom:0;left:0;right:0;background:#17221a;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:10px 5px 22px;z-index:5}
 nav button{background:none;color:var(--muted);font-size:12px;padding:7px}
 nav button.active{color:var(--green)}
 nav span{display:block;font-size:21px;margin-bottom:3px}
-.modal{
-  display:none;position:fixed;inset:0;background:#000b;
-  z-index:10;align-items:flex-end;justify-content:center;
-}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:flex-end;justify-content:center}
 .modal.show{display:flex}
-.modal-content{
-  width:100%;max-width:600px;max-height:92vh;overflow:auto;
-  background:var(--panel);border-radius:24px 24px 0 0;
-  padding:22px 18px 35px;
-}
+.modal-content{width:100%;max-width:600px;max-height:92vh;overflow:auto;background:var(--panel);border-radius:24px 24px 0 0;padding:22px 18px 35px}
 .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
 .modal-head h2{margin:0;font-size:21px}
 .close{background:var(--panel2);color:white;font-size:20px;padding:7px 12px}
 .field{margin-bottom:14px}
 label{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}
-input,select{
-  width:100%;padding:14px;border-radius:12px;
-  border:1px solid var(--border);background:#101812;color:white;
-  font-size:16px;outline:none;
-}
+input,select{width:100%;padding:14px;border-radius:12px;border:1px solid var(--border);background:#101812;color:white;font-size:16px;outline:none}
 input:focus,select:focus{border-color:var(--green)}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .full{width:100%;margin-top:8px}
 .hint{font-size:12px;color:var(--muted);line-height:1.5}
-.category-row{display:flex;justify-content:space-between;align-items:center;
-  padding:12px;background:var(--panel2);border-radius:12px;margin-bottom:8px}
+.category-row{display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--panel2);border-radius:12px;margin-bottom:8px}
 .category-row small{color:var(--muted)}
 .page{display:none}
 .page.active{display:block}
-.filter{margin-bottom:12px}
+@media(max-width:360px){.stat strong{font-size:16px}.form-row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="logo">H</div>
-  <div>
-    <h1>Haushaltsbuch</h1>
-    <small>Deine Finanzen im Überblick</small>
-  </div>
+  <div><h1>Haushaltsbuch</h1><small>Deine Finanzen im Überblick</small></div>
 </header>
 
 <main>
-  <section id="homePage" class="page active">
-    <div class="balance">
-      <small>Aktueller Kontostand</small>
-      <h2 id="balance">0,00 €</h2>
-      <small id="monthLabel"></small>
-    </div>
+<section id="homePage" class="page active">
+  <div class="balance">
+    <small>Aktueller Kontostand</small>
+    <h2 id="balance">0,00 €</h2>
+    <small id="monthLabel"></small>
+  </div>
+  <div class="stats">
+    <div class="stat"><small>Einnahmen diesen Monat</small><strong id="incomeTotal" style="color:var(--green)">0,00 €</strong></div>
+    <div class="stat"><small>Ausgaben diesen Monat</small><strong id="expenseTotal" style="color:var(--red)">0,00 €</strong></div>
+  </div>
+  <div class="section-title"><h3>Letzte Buchungen</h3><button class="secondary" onclick="showPage('transactions')">Alle anzeigen</button></div>
+  <div id="recentEntries"></div>
+</section>
 
-    <div class="stats">
-      <div class="stat">
-        <small>Einnahmen diesen Monat</small>
-        <strong id="incomeTotal" style="color:var(--green)">0,00 €</strong>
-      </div>
-      <div class="stat">
-        <small>Ausgaben diesen Monat</small>
-        <strong id="expenseTotal" style="color:var(--red)">0,00 €</strong>
-      </div>
-    </div>
+<section id="transactionsPage" class="page">
+  <div class="section-title"><h3>Buchungen</h3><button class="primary" onclick="openEntry()">＋ Neu</button></div>
+  <div class="tabs">
+    <button id="allTab" class="active" onclick="setFilter('all')">Alle</button>
+    <button id="incomeTab" onclick="setFilter('income')">Einnahmen</button>
+    <button id="expenseTab" onclick="setFilter('expense')">Ausgaben</button>
+  </div>
+  <div id="allEntries"></div>
+</section>
 
-    <div class="section-title">
-      <h3>Letzte Buchungen</h3>
-      <button class="secondary" onclick="showPage('transactions')">Alle anzeigen</button>
-    </div>
-    <div id="recentEntries"></div>
-  </section>
+<section id="categoriesPage" class="page">
+  <div class="section-title"><h3>Kategorien</h3><button class="primary" onclick="addCategoryPrompt()">＋ Neu</button></div>
+  <p class="hint">Eigene Kategorien kannst du auch direkt beim Anlegen einer Buchung erstellen.</p>
+  <h3>Einnahmen</h3><div id="incomeCategories"></div>
+  <h3>Ausgaben</h3><div id="expenseCategories"></div>
+</section>
 
-  <section id="transactionsPage" class="page">
-    <div class="section-title">
-      <h3>Buchungen</h3>
-      <button class="primary" onclick="openEntry()">＋ Neu</button>
-    </div>
-    <div class="tabs">
-      <button id="allTab" class="active" onclick="setFilter('all')">Alle</button>
-      <button id="incomeTab" onclick="setFilter('income')">Einnahmen</button>
-      <button id="expenseTab" onclick="setFilter('expense')">Ausgaben</button>
-    </div>
-    <div id="allEntries"></div>
-  </section>
-
-  <section id="categoriesPage" class="page">
-    <div class="section-title">
-      <h3>Kategorien</h3>
-      <button class="primary" onclick="addCategoryPrompt()">＋ Neu</button>
-    </div>
-    <p class="hint">Hier kannst du deine Kategorien verwalten. Eigene Kategorien kannst du auch direkt beim Anlegen einer Buchung erstellen.</p>
-    <h3>Einnahmen</h3>
-    <div id="incomeCategories"></div>
-    <h3>Ausgaben</h3>
-    <div id="expenseCategories"></div>
-  </section>
-
-  <section id="settingsPage" class="page">
-    <div class="section-title"><h3>Einstellungen & Daten</h3></div>
-    <div class="entry" onclick="exportJSON()">
-      <div class="entry-icon">💾</div>
-      <div class="entry-info"><strong>Daten sichern</strong><small>Alle Daten als JSON exportieren</small></div>
-    </div>
-    <div class="entry" onclick="document.getElementById('importFile').click()">
-      <div class="entry-icon">📥</div>
-      <div class="entry-info"><strong>Backup laden</strong><small>Gesicherte Daten importieren</small></div>
-    </div>
-    <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importJSON(event)">
-    <div class="entry" onclick="exportCSV()">
-      <div class="entry-icon">📊</div>
-      <div class="entry-info"><strong>CSV exportieren</strong><small>Buchungen für Excel oder Numbers</small></div>
-    </div>
-    <div class="entry" onclick="clearAll()">
-      <div class="entry-icon">🗑️</div>
-      <div class="entry-info"><strong>Alle Daten löschen</strong><small>Haushaltsbuch zurücksetzen</small></div>
-    </div>
-    <p class="hint">Deine Daten werden lokal auf diesem Gerät gespeichert. Erstelle regelmäßig ein Backup.</p>
-  </section>
+<section id="settingsPage" class="page">
+  <div class="section-title"><h3>Einstellungen & Daten</h3></div>
+  <div class="entry" onclick="exportJSON()"><div class="entry-icon">💾</div><div class="entry-info"><strong>Daten sichern</strong><small>Alle Daten als JSON exportieren</small></div></div>
+  <div class="entry" onclick="document.getElementById('importFile').click()"><div class="entry-icon">📥</div><div class="entry-info"><strong>Backup laden</strong><small>Gesicherte Daten importieren</small></div></div>
+  <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importJSON(event)">
+  <div class="entry" onclick="exportCSV()"><div class="entry-icon">📊</div><div class="entry-info"><strong>CSV exportieren</strong><small>Buchungen für Excel oder Numbers</small></div></div>
+  <div class="entry" onclick="clearAll()"><div class="entry-icon">🗑️</div><div class="entry-info"><strong>Alle Daten löschen</strong><small>Haushaltsbuch zurücksetzen</small></div></div>
+  <p class="hint">Deine Daten werden lokal auf diesem Gerät gespeichert. Erstelle regelmäßig ein Backup.</p>
+</section>
 </main>
 
 <nav>
-  <button class="active" id="navHome" onclick="showPage('home')"><span>⌂</span>Übersicht</button>
-  <button id="navTransactions" onclick="showPage('transactions')"><span>⇄</span>Buchungen</button>
-  <button id="navCategories" onclick="showPage('categories')"><span>▦</span>Kategorien</button>
-  <button id="navSettings" onclick="showPage('settings')"><span>⚙</span>Daten</button>
+<button class="active" id="navHome" onclick="showPage('home')"><span>⌂</span>Übersicht</button>
+<button id="navTransactions" onclick="showPage('transactions')"><span>⇄</span>Buchungen</button>
+<button id="navCategories" onclick="showPage('categories')"><span>▦</span>Kategorien</button>
+<button id="navSettings" onclick="showPage('settings')"><span>⚙</span>Daten</button>
 </nav>
 
 <div class="modal" id="entryModal">
-  <div class="modal-content">
-    <div class="modal-head">
-      <h2 id="modalTitle">Neue Buchung</h2>
-      <button class="close" onclick="closeEntry()">×</button>
-    </div>
-
-    <div class="tabs">
-      <button id="typeIncome" class="active" onclick="chooseEntryType('income')">＋ Einnahme</button>
-      <button id="typeExpense" onclick="chooseEntryType('expense')">－ Ausgabe</button>
-    </div>
-
-    <div class="field">
-      <label>Bezeichnung</label>
-      <input id="entryTitle" placeholder="z. B. Gehalt, Einkauf, Miete">
-    </div>
-
-    <div class="field">
-      <label>Kategorie</label>
-      <select id="entryCategory" onchange="categorySelectionChanged()"></select>
-    </div>
-
-    <div class="field" id="customCategoryField" style="display:none">
-      <label>Eigene Kategorie benennen</label>
-      <input id="customCategoryName" placeholder="z. B. Pokémon-Verkäufe">
-      <p class="hint">Diese Kategorie wird dauerhaft gespeichert und steht dir bei zukünftigen Buchungen zur Auswahl.</p>
-    </div>
-
-    <div class="form-row">
-      <div class="field">
-        <label>Betrag (€)</label>
-        <input id="entryAmount" type="number" step="0.01" min="0" placeholder="0,00">
-      </div>
-      <div class="field">
-        <label>Datum</label>
-        <input id="entryDate" type="date">
-      </div>
-    </div>
-
-    <div class="field">
-      <label>Wiederholung</label>
-      <select id="entryRepeat">
-        <option value="once">Einmalig</option>
-        <option value="monthly">Monatlich</option>
-        <option value="quarterly">Vierteljährlich</option>
-        <option value="halfyearly">Halbjährlich</option>
-        <option value="yearly">Jährlich</option>
-      </select>
-      <p class="hint">Wiederkehrende Buchungen werden automatisch angelegt und laufen weiter, bis du sie löschst.</p>
-    </div>
-
-    <div class="field">
-      <label>Notiz (optional)</label>
-      <input id="entryNote" placeholder="Weitere Informationen">
-    </div>
-
-    <button class="primary full" onclick="saveEntry()">Buchung speichern</button>
+<div class="modal-content">
+  <div class="modal-head"><h2 id="modalTitle">Neue Buchung</h2><button class="close" onclick="closeEntry()">×</button></div>
+  <div class="tabs">
+    <button id="typeIncome" class="active" onclick="chooseEntryType('income')">＋ Einnahme</button>
+    <button id="typeExpense" onclick="chooseEntryType('expense')">－ Ausgabe</button>
   </div>
+  <div class="field"><label>Bezeichnung</label><input id="entryTitle" placeholder="z. B. Gehalt, Einkauf, Miete"></div>
+  <div class="field"><label>Kategorie</label><select id="entryCategory" onchange="categorySelectionChanged()"></select></div>
+  <div class="field" id="customCategoryField" style="display:none">
+    <label>Eigene Kategorie benennen</label>
+    <input id="customCategoryName" placeholder="z. B. Pokémon-Verkäufe">
+    <p class="hint">Diese Kategorie wird dauerhaft gespeichert und steht dir bei zukünftigen Buchungen zur Auswahl.</p>
+  </div>
+  <div class="form-row">
+    <div class="field"><label>Betrag (€)</label><input id="entryAmount" type="number" step="0.01" min="0" placeholder="0,00"></div>
+    <div class="field"><label>Datum</label><input id="entryDate" type="date"></div>
+  </div>
+  <div class="field">
+    <label>Wiederholung</label>
+    <select id="entryRepeat">
+      <option value="once">Einmalig</option>
+      <option value="monthly">Monatlich</option>
+      <option value="quarterly">Vierteljährlich</option>
+      <option value="halfyearly">Halbjährlich</option>
+      <option value="yearly">Jährlich</option>
+    </select>
+    <p class="hint">Die erste Buchung wird sofort mit deinem gewählten Datum eingetragen. Weitere Buchungen werden automatisch zum jeweiligen Termin ergänzt. Die Wiederholung läuft, bis du sie löschst.</p>
+  </div>
+  <div class="field"><label>Notiz (optional)</label><input id="entryNote" placeholder="Weitere Informationen"></div>
+  <button class="primary full" onclick="saveEntry()">Buchung speichern</button>
+</div>
 </div>
 
 <script>
-const KEY = 'haushaltsbuch_H_v1';
+const KEY='haushaltsbuch_H_v1';
 
-const defaultCategories = [
-  {id:'i1',name:'Gehalt',icon:'💼',type:'income'},
-  {id:'i2',name:'Nebenverdienst',icon:'💶',type:'income'},
-  {id:'i3',name:'Verkäufe',icon:'🛍️',type:'income'},
-  {id:'i4',name:'Sonstige Einnahmen',icon:'➕',type:'income'},
-  {id:'e1',name:'Wohnen & Miete',icon:'🏠',type:'expense'},
-  {id:'e2',name:'Lebensmittel',icon:'🛒',type:'expense'},
-  {id:'e3',name:'Auto & Tanken',icon:'🚗',type:'expense'},
-  {id:'e4',name:'Versicherungen',icon:'🛡️',type:'expense'},
-  {id:'e5',name:'Freizeit',icon:'🎮',type:'expense'},
-  {id:'e6',name:'Shopping',icon:'🛍️',type:'expense'},
-  {id:'e7',name:'Telefon & Internet',icon:'📱',type:'expense'},
-  {id:'e8',name:'Sonstige Ausgaben',icon:'📦',type:'expense'}
+const defaultCategories=[
+{id:'i1',name:'Gehalt',icon:'💼',type:'income'},
+{id:'i2',name:'Nebenverdienst',icon:'💶',type:'income'},
+{id:'i3',name:'Verkäufe',icon:'🛍️',type:'income'},
+{id:'i4',name:'Sonstige Einnahmen',icon:'➕',type:'income'},
+{id:'e1',name:'Wohnen & Miete',icon:'🏠',type:'expense'},
+{id:'e2',name:'Lebensmittel',icon:'🛒',type:'expense'},
+{id:'e3',name:'Auto & Tanken',icon:'🚗',type:'expense'},
+{id:'e4',name:'Versicherungen',icon:'🛡️',type:'expense'},
+{id:'e5',name:'Freizeit',icon:'🎮',type:'expense'},
+{id:'e6',name:'Shopping',icon:'🛍️',type:'expense'},
+{id:'e7',name:'Telefon & Internet',icon:'📱',type:'expense'},
+{id:'e8',name:'Sonstige Ausgaben',icon:'📦',type:'expense'}
 ];
 
-let data = loadData();
-let entryType = 'income';
-let currentFilter = 'all';
+let data=loadData();
+let entryType='income';
+let currentFilter='all';
 
 function loadData(){
   try{
     const saved=JSON.parse(localStorage.getItem(KEY));
-    if(saved && Array.isArray(saved.entries) && Array.isArray(saved.categories)){
+    if(saved&&Array.isArray(saved.entries)&&Array.isArray(saved.categories)){
       return {entries:saved.entries,categories:saved.categories,rules:saved.rules||[]};
     }
   }catch(e){}
-  return {entries:[],categories:defaultCategories,rules:[]};
+  return {entries:[],categories:defaultCategories.map(c=>({...c})),rules:[]};
 }
 
-function persist(){
-  localStorage.setItem(KEY,JSON.stringify(data));
-}
-
-function euro(value){
-  return Number(value||0).toLocaleString('de-DE',{style:'currency',currency:'EUR'});
-}
-
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));}
+function euro(value){return Number(value||0).toLocaleString('de-DE',{style:'currency',currency:'EUR'});}
 function today(){
   const d=new Date();
   return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 }
-
 function formatDate(value){
   if(!value)return '';
   return new Date(value+'T12:00:00').toLocaleDateString('de-DE');
 }
-
 function escapeHTML(value){
-  return String(value??'').replace(/[&<>"']/g,c=>({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-  }[c]));
+  return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
 function showPage(name){
@@ -352,12 +226,10 @@ function renderDashboard(){
   const exp=monthEntries.filter(e=>e.type==='expense').reduce((s,e)=>s+Number(e.amount),0);
   const allInc=data.entries.filter(e=>e.type==='income').reduce((s,e)=>s+Number(e.amount),0);
   const allExp=data.entries.filter(e=>e.type==='expense').reduce((s,e)=>s+Number(e.amount),0);
-
   document.getElementById('balance').textContent=euro(allInc-allExp);
   document.getElementById('incomeTotal').textContent=euro(inc);
   document.getElementById('expenseTotal').textContent=euro(exp);
   document.getElementById('monthLabel').textContent=now.toLocaleDateString('de-DE',{month:'long',year:'numeric'});
-
   const recent=[...data.entries].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
   document.getElementById('recentEntries').innerHTML=recent.length?recent.map(entryHTML).join(''):'<div class="empty">Noch keine Buchungen vorhanden.</div>';
 }
@@ -367,11 +239,9 @@ function entryHTML(e){
   const isIncome=e.type==='income';
   return `<div class="entry">
     <div class="entry-icon">${escapeHTML(cat?.icon||(isIncome?'💶':'📦'))}</div>
-    <div class="entry-info">
-      <strong>${escapeHTML(e.title)}</strong>
-      <small>${escapeHTML(cat?.name||'Ohne Kategorie')} · ${formatDate(e.date)}</small>
-      ${e.note?`<small>${escapeHTML(e.note)}</small>`:''}
-    </div>
+    <div class="entry-info"><strong>${escapeHTML(e.title)}</strong>
+    <small>${escapeHTML(cat?.name||'Ohne Kategorie')} · ${formatDate(e.date)}</small>
+    ${e.note?`<small>${escapeHTML(e.note)}</small>`:''}</div>
     <div class="amount ${isIncome?'income':'expense'}">${isIncome?'+':'−'} ${euro(e.amount)}</div>
   </div>`;
 }
@@ -379,30 +249,23 @@ function entryHTML(e){
 function renderTransactions(){
   const list=[...data.entries].sort((a,b)=>b.date.localeCompare(a.date))
     .filter(e=>currentFilter==='all'||e.type===currentFilter);
-  document.getElementById('allEntries').innerHTML=list.length?
-    list.map(e=>`<div class="entry">
-      <div class="entry-icon">${e.type==='income'?'💶':'📦'}</div>
-      <div class="entry-info">
-        <strong>${escapeHTML(e.title)}</strong>
-        <small>${escapeHTML(data.categories.find(c=>c.id===e.category)?.name||'Ohne Kategorie')} · ${formatDate(e.date)}</small>
-        ${e.ruleId?'<small>Wiederkehrende Buchung</small>':''}
-      </div>
-      <div style="text-align:right">
-        <div class="amount ${e.type}">${e.type==='income'?'+':'−'} ${euro(e.amount)}</div>
-        <button class="danger" style="padding:6px 9px;margin-top:6px" onclick="deleteEntry('${e.id}')">Löschen</button>
-      </div>
-    </div>`).join(''):'<div class="empty">Keine Buchungen vorhanden.</div>';
-
+  document.getElementById('allEntries').innerHTML=list.length?list.map(e=>`<div class="entry">
+    <div class="entry-icon">${e.type==='income'?'💶':'📦'}</div>
+    <div class="entry-info"><strong>${escapeHTML(e.title)}</strong>
+    <small>${escapeHTML(data.categories.find(c=>c.id===e.category)?.name||'Ohne Kategorie')} · ${formatDate(e.date)}</small>
+    ${e.ruleId?'<small>Wiederkehrende Buchung</small>':''}</div>
+    <div style="text-align:right">
+      <div class="amount ${e.type}">${e.type==='income'?'+':'−'} ${euro(e.amount)}</div>
+      <button class="danger" style="padding:6px 9px;margin-top:6px" onclick="deleteEntry('${e.id}')">Löschen</button>
+    </div>
+  </div>`).join(''):'<div class="empty">Keine Buchungen vorhanden.</div>';
   ['all','income','expense'].forEach(f=>{
     const id=f==='all'?'allTab':f==='income'?'incomeTab':'expenseTab';
     document.getElementById(id).classList.toggle('active',currentFilter===f);
   });
 }
 
-function setFilter(filter){
-  currentFilter=filter;
-  renderTransactions();
-}
+function setFilter(filter){currentFilter=filter;renderTransactions();}
 
 function openEntry(){
   document.getElementById('entryTitle').value='';
@@ -415,27 +278,24 @@ function openEntry(){
   document.getElementById('entryModal').classList.add('show');
 }
 
-function closeEntry(){
-  document.getElementById('entryModal').classList.remove('show');
-}
+function closeEntry(){document.getElementById('entryModal').classList.remove('show');}
 
 function chooseEntryType(type){
   entryType=type;
   document.getElementById('typeIncome').classList.toggle('active',type==='income');
   document.getElementById('typeExpense').classList.toggle('active',type==='expense');
-
   const select=document.getElementById('entryCategory');
   const cats=data.categories.filter(c=>c.type===type);
   select.innerHTML=cats.map(c=>`<option value="${escapeHTML(c.id)}">${escapeHTML(c.icon||'')} ${escapeHTML(c.name)}</option>`).join('');
   select.innerHTML+='<option value="__new__">＋ Eigene Kategorie erstellen</option>';
-  if(cats.length)select.value=cats[0].id;
-  else select.value='__new__';
+  select.value=cats.length?cats[0].id:'__new__';
+  document.getElementById('customCategoryName').value='';
   categorySelectionChanged();
 }
 
 function categorySelectionChanged(){
-  const isNew=document.getElementById('entryCategory').value==='__new__';
-  document.getElementById('customCategoryField').style.display=isNew?'block':'none';
+  document.getElementById('customCategoryField').style.display=
+    document.getElementById('entryCategory').value==='__new__'?'block':'none';
 }
 
 function saveEntry(){
@@ -453,41 +313,36 @@ function saveEntry(){
   if(category==='__new__'){
     const name=document.getElementById('customCategoryName').value.trim();
     if(!name){alert('Bitte gib einen Namen für deine eigene Kategorie ein.');return;}
-
-    const existing=data.categories.find(c=>
-      c.type===entryType && c.name.toLowerCase()===name.toLowerCase()
-    );
-
-    if(existing){
-      category=existing.id;
-    }else{
+    const existing=data.categories.find(c=>c.type===entryType&&c.name.toLowerCase()===name.toLowerCase());
+    if(existing){category=existing.id;}
+    else{
       category='c_'+Date.now();
-      data.categories.push({
-        id:category,
-        name:name,
-        icon:entryType==='income'?'💶':'📦',
-        type:entryType
-      });
+      data.categories.push({id:category,name,icon:entryType==='income'?'💶':'📦',type:entryType});
     }
   }
 
   if(!data.categories.some(c=>c.id===category&&c.type===entryType)){
-    alert('Bitte wähle eine gültige Kategorie aus.');
-    return;
+    alert('Bitte wähle eine gültige Kategorie aus.');return;
   }
 
   if(repeat==='once'){
-    data.entries.push({
-      id:'e_'+Date.now(),title,amount,date,note,
-      category,type:entryType
-    });
+    data.entries.push({id:'e_'+Date.now(),title,amount,date,note,category,type:entryType});
   }else{
-    const rule={
-      id:'r_'+Date.now(),title,amount,nextDate:date,note,
-      category,type:entryType,repeat
-    };
-    data.rules.push(rule);
-    processRecurring();
+    const months={monthly:1,quarterly:3,halfyearly:6,yearly:12}[repeat];
+    const ruleId='r_'+Date.now();
+
+    // Die erste Buchung wird sofort angelegt, auch bei einem zukünftigen Datum.
+    data.entries.push({
+      id:'e_'+Date.now(),
+      title,amount,date,note,category,type:entryType,ruleId
+    });
+
+    // Die Wiederholungsregel beginnt mit dem nächsten Termin.
+    data.rules.push({
+      id:ruleId,title,amount,
+      nextDate:addDaysMonths(date,months),
+      note,category,type:entryType,repeat
+    });
   }
 
   persist();
@@ -516,13 +371,10 @@ function processRecurring(){
         data.entries.push({
           id:'e_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),
           title:rule.title,amount:rule.amount,date:rule.nextDate,
-          note:rule.note,category:rule.category,type:rule.type,
-          ruleId:rule.id
+          note:rule.note,category:rule.category,type:rule.type,ruleId:rule.id
         });
       }
-      const months={
-        monthly:1,quarterly:3,halfyearly:6,yearly:12
-      }[rule.repeat]||1;
+      const months={monthly:1,quarterly:3,halfyearly:6,yearly:12}[rule.repeat]||1;
       rule.nextDate=addDaysMonths(rule.nextDate,months);
       changed=true;
       safety++;
@@ -536,11 +388,7 @@ function deleteEntry(id){
   const entry=data.entries.find(e=>e.id===id);
   data.entries=data.entries.filter(e=>e.id!==id);
   if(entry?.ruleId){
-    const rule=data.rules.find(r=>r.id===entry.ruleId);
-    if(rule){
-      if(!confirm('Soll auch die zukünftige Wiederholung gelöscht werden?')){
-        persist();render();return;
-      }
+    if(confirm('Soll auch die zukünftige Wiederholung gelöscht werden?')){
       data.rules=data.rules.filter(r=>r.id!==entry.ruleId);
     }
   }
@@ -562,37 +410,27 @@ function addCategoryPrompt(){
   const type=prompt('Für welchen Bereich? Bitte Einnahme oder Ausgabe eingeben:');
   if(!type)return;
   const normalized=type.trim().toLowerCase();
-  if(!['einnahme','ausgabe'].includes(normalized)){
-    alert('Bitte Einnahme oder Ausgabe eingeben.');
-    return;
-  }
+  if(!['einnahme','ausgabe'].includes(normalized)){alert('Bitte Einnahme oder Ausgabe eingeben.');return;}
   const name=prompt('Wie soll die Kategorie heißen?');
   if(!name||!name.trim())return;
   const categoryType=normalized==='einnahme'?'income':'expense';
   if(data.categories.some(c=>c.type===categoryType&&c.name.toLowerCase()===name.trim().toLowerCase())){
-    alert('Diese Kategorie gibt es bereits.');
-    return;
+    alert('Diese Kategorie gibt es bereits.');return;
   }
-  data.categories.push({
-    id:'c_'+Date.now(),name:name.trim(),
-    icon:categoryType==='income'?'💶':'📦',type:categoryType
-  });
+  data.categories.push({id:'c_'+Date.now(),name:name.trim(),icon:categoryType==='income'?'💶':'📦',type:categoryType});
   persist();render();
 }
 
 function deleteCategory(id){
   if(data.entries.some(e=>e.category===id)||data.rules.some(r=>r.category===id)){
-    alert('Diese Kategorie wird noch von Buchungen oder Wiederholungen verwendet und kann deshalb nicht gelöscht werden.');
-    return;
+    alert('Diese Kategorie wird noch verwendet und kann deshalb nicht gelöscht werden.');return;
   }
   if(!confirm('Kategorie wirklich löschen?'))return;
   data.categories=data.categories.filter(c=>c.id!==id);
   persist();render();
 }
 
-function exportJSON(){
-  downloadFile('haushaltsbuch-backup.json',JSON.stringify(data,null,2),'application/json');
-}
+function exportJSON(){downloadFile('haushaltsbuch-backup.json',JSON.stringify(data,null,2),'application/json');}
 
 function importJSON(event){
   const file=event.target.files[0];
@@ -601,16 +439,9 @@ function importJSON(event){
   reader.onload=()=>{
     try{
       const imported=JSON.parse(reader.result);
-      if(!Array.isArray(imported.entries)||!Array.isArray(imported.categories)){
-        throw new Error('Ungültiges Backup');
-      }
-      data={
-        entries:imported.entries,
-        categories:imported.categories,
-        rules:Array.isArray(imported.rules)?imported.rules:[]
-      };
-      persist();render();
-      alert('Backup erfolgreich geladen.');
+      if(!Array.isArray(imported.entries)||!Array.isArray(imported.categories))throw new Error('Ungültiges Backup');
+      data={entries:imported.entries,categories:imported.categories,rules:Array.isArray(imported.rules)?imported.rules:[]};
+      persist();render();alert('Backup erfolgreich geladen.');
     }catch(e){alert('Die Datei konnte nicht geladen werden.');}
     event.target.value='';
   };
@@ -619,13 +450,11 @@ function importJSON(event){
 
 function exportCSV(){
   const rows=[['Datum','Typ','Bezeichnung','Kategorie','Betrag','Notiz']];
-  data.entries.forEach(e=>{
-    rows.push([
-      e.date,e.type==='income'?'Einnahme':'Ausgabe',e.title,
-      data.categories.find(c=>c.id===e.category)?.name||'',
-      String(e.amount).replace('.',','),e.note||''
-    ]);
-  });
+  data.entries.forEach(e=>rows.push([
+    e.date,e.type==='income'?'Einnahme':'Ausgabe',e.title,
+    data.categories.find(c=>c.id===e.category)?.name||'',
+    String(e.amount).replace('.',','),e.note||''
+  ]));
   const csv='\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n');
   downloadFile('haushaltsbuch-buchungen.csv',csv,'text/csv;charset=utf-8');
 }
@@ -635,7 +464,7 @@ function downloadFile(filename,content,type){
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
   a.href=url;a.download=filename;a.click();
-  URL.revokeObjectURL(url);
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
 function clearAll(){
